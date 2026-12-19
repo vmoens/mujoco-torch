@@ -792,7 +792,7 @@ def _build_body_tree_cache(m, in_types, out_types, reverse):
                 key += (len(np.nonzero(_q_bodyid(m) == id_)[0]),)
 
         body_ids = key_body_ids.get(key, np.array([], dtype=np.int32))
-        key_body_ids[key] = np.append(body_ids, body_id)
+        key_body_ids[key] = np.concatenate((body_ids, [body_id]), dtype=np.int64)
 
     key_parents = {}
     for key, body_ids in key_body_ids.items():
